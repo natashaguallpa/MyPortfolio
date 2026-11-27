@@ -1,296 +1,446 @@
 <!DOCTYPE html>
-<html>
-
+<html lang="en">
 <head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <title>My Portfolio</title>
-    <meta name="description" content="">
-    <meta name="viewport" content="width=device-width,
-initial-scale=1">
-    <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Natasha Guallpa</title>
+<meta name="description" content="Natasha Guallpa: software engineer and web developer, Computer Science at NYU Tandon.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: soft, personal, confident: a scrapbook page with a poster headline.
+IDEA: a wisteria vine (purple, like NYU violet) framing a giant name, with your photo in front.
+PICTURE: hanging wisteria clusters drawn in SVG around the hero and beside sections.
+COLOUR and TYPE: white ground, lavender and violet, one deep plum for text; Anton display, DM Sans body.
+LAYOUT: full-screen hero, ghost section words behind headings, centre-line timeline, big numbered project cards, lilac "Say hi" band.
+
+YOUR PHOTO: the hero uses assets/me.jpg. To change it, replace that file
+with another photo (a tall/portrait photo works best) and keep the same name.
+*/
+:root{color-scheme:light dark;
+  --bg:light-dark(#fdfbff,#160f1f);
+  --ink:light-dark(#2b1b3a,#efe7f7);
+  --soft:light-dark(#6e5d80,#b9a9cc);
+  --violet:light-dark(#8a5cb8,#c6a3ec);
+  --deep:light-dark(#5a2d86,#d9c0f5);
+  --lilac:light-dark(#efe5fa,#241834);
+  --ghost:light-dark(#f1eaf8,#1f162b);
+  --line:light-dark(#e0d2ef,#3a2b4d);
+  --card:light-dark(#ffffff,#1d1429)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--violet);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,18px)}
+h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1;margin:0;text-wrap:balance}
+p{margin:0 0 16px;max-width:62ch}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:14px;flex-wrap:wrap}
+.logo{font:20px Anton,sans-serif;color:var(--deep);text-decoration:none;letter-spacing:.02em}
+nav ul{list-style:none;display:flex;gap:2px;margin:0;padding:0;flex-wrap:wrap}
+nav ul a{display:inline-block;padding:10px 12px;font-size:13px;letter-spacing:.14em;color:var(--soft);text-decoration:none;border-bottom:2px solid transparent}
+nav ul a:hover,nav ul a.on{color:var(--deep);border-color:var(--violet)}
+
+/* hero */
+.hero{position:relative;min-height:calc(100svh - 60px);display:grid;place-items:end center;overflow:hidden;padding-top:40px}
+.vine{position:absolute;pointer-events:none}
+.vine.l{left:-30px;top:0;width:min(46vw,520px)}
+.vine.r{right:-30px;top:0;width:min(46vw,520px);transform:scaleX(-1)}
+.name{position:absolute;inset:11% 0 auto;text-align:center;color:var(--violet);font-size:clamp(70px,15vw,210px);letter-spacing:-.01em;line-height:.88;z-index:1}
+.name span{display:block}
+.meta{position:absolute;bottom:40px;left:max(5vw,18px);display:flex;font-size:12.5px;letter-spacing:.16em;color:var(--soft);z-index:3}
+.me{position:relative;z-index:2;width:min(340px,66vw);aspect-ratio:4/5;display:grid;place-items:end center}
+.me::before{content:"";position:absolute;left:8%;right:8%;bottom:0;aspect-ratio:1;border-radius:50% 50% 0 0;background:var(--lilac)}
+.me .init{position:absolute;bottom:22%;font:clamp(60px,10vw,110px) Anton,sans-serif;color:var(--deep);opacity:.85}
+.me img{position:relative;width:84%;height:100%;object-fit:cover;object-position:50% 20%;border-radius:999px 999px 0 0;border:6px solid var(--bg);border-bottom:0}
+.tag{position:absolute;bottom:34px;right:max(5vw,18px);z-index:3;text-align:right;color:var(--soft);font-size:14px;letter-spacing:.04em}
+.tag b{display:block;font:22px Anton,sans-serif;color:var(--deep);letter-spacing:.02em}
+
+/* sections */
+section{position:relative;padding:clamp(70px,9vw,120px) 0}
+.ghost{position:absolute;top:clamp(20px,3vw,40px);left:-1vw;font:clamp(110px,20vw,260px)/0.8 Anton,sans-serif;color:var(--ghost);pointer-events:none;user-select:none;white-space:nowrap}
+.ghost.right{left:auto;right:-1vw}
+section .wrap{position:relative}
+h2{font-size:clamp(40px,6vw,72px);color:var(--violet);margin-bottom:28px}
+
+/* about */
+.about .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,70px);align-items:start}
+.sprig{width:100%;max-width:300px;opacity:.9}
+.about p{font-size:17.5px}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.facts div{background:var(--lilac);border-radius:14px;padding:12px 16px;font-size:15px}
+.facts b{display:block;color:var(--deep);font-weight:600}
+
+/* timeline */
+.line{position:relative;display:grid;gap:56px;margin-top:20px}
+.line::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;background:var(--line)}
+.item{display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr);align-items:start}
+.item .dot{justify-self:center;width:16px;height:16px;border-radius:50%;background:var(--violet);box-shadow:0 0 0 6px var(--bg);margin-top:10px}
+.item .when{font-size:14px;letter-spacing:.12em;color:var(--soft);padding-top:6px}
+.item:nth-child(odd) .when{grid-column:3;grid-row:1}
+.item:nth-child(odd) .box{grid-column:1;grid-row:1;text-align:right}
+.item:nth-child(odd) .box p{margin-left:auto}
+.item:nth-child(even) .when{grid-column:1;grid-row:1;text-align:right}
+.item:nth-child(even) .box{grid-column:3;grid-row:1}
+.item .dot{grid-column:2;grid-row:1}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 24px}
+.box h3{font-size:26px;color:var(--deep);margin-bottom:4px;letter-spacing:.01em}
+.box .org{color:var(--violet);font-weight:600;margin-bottom:10px}
+.box p{margin:0;font-size:15.5px}
+
+/* skills */
+.skills{background:var(--lilac)}
+.skills .ghost{color:light-dark(#e6d9f5,#2b1e3d)}
+.sk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:30px}
+.sk h3{font-size:24px;color:var(--deep);margin-bottom:14px;letter-spacing:.02em}
+.chips{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}
+.chips li{background:var(--card);border-radius:999px;padding:7px 15px;font-size:15px;font-weight:500}
+
+/* projects */
+.proj{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.cover{position:relative;aspect-ratio:16/10;border-radius:20px;overflow:hidden;background:linear-gradient(140deg,#e9dcf8,#cdb3ec)}
+.cover svg{position:absolute;inset:0;width:100%;height:100%}
+.cover .num{position:absolute;left:24px;bottom:6px;font:clamp(90px,12vw,150px)/1 Anton,sans-serif;color:rgba(255,255,255,.85)}
+.proj h3{font-size:clamp(34px,4vw,48px);color:var(--deep);margin-bottom:14px}
+.stack{font-size:14px;letter-spacing:.08em;color:var(--soft);margin-bottom:22px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;font:600 15px "DM Sans",sans-serif;text-decoration:none;border:1.5px solid var(--violet);color:var(--deep);background:transparent;cursor:pointer}
+.btn.fill{background:var(--deep);border-color:var(--deep);color:var(--bg)}
+.btn:hover{transform:translateY(-1px)}
+.btn svg{width:18px;height:18px}
+.soon{margin-top:44px;padding:22px 26px;border:2px dashed var(--line);border-radius:18px;color:var(--soft)}
+.soon p{margin:0}
+
+.plist{display:grid;gap:clamp(56px,7vw,90px)}
+.proj:nth-child(even) .cover{order:2}
+.cover.c1{background:linear-gradient(140deg,#e9dcf8,#cdb3ec)}
+.cover.c2{background:linear-gradient(140deg,#dfe4fb,#b9c3ef)}
+.cover.c3{background:linear-gradient(140deg,#f4dcef,#e2b6d9)}
+.box ul,.proj ul.pts{margin:0;padding-left:18px;font-size:15.5px}
+.box li,.proj ul.pts li{margin-bottom:6px}
+.item:nth-child(odd) .box ul{direction:ltr;text-align:left}
+.proj ul.pts{margin-bottom:18px}
+.proj .when{font-size:13.5px;letter-spacing:.12em;color:var(--soft);margin-bottom:6px}
+
+/* travel */
+.thead{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+.thead h2{margin-bottom:12px}
+.arrows{display:flex;gap:8px;margin-bottom:14px}
+.arrows .btn{width:46px;padding:0;justify-content:center;font-size:18px}
+.reel{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:18px max(5vw,18px) 24px;scrollbar-width:thin}
+.reel figure{flex:none;width:clamp(230px,26vw,320px);margin:0;scroll-snap-align:start}
+.reel img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:18px;background:var(--lilac)}
+.reel figure:nth-child(even){transform:translateY(22px)}
+.reel figcaption{padding:12px 4px 0}
+.reel figcaption b{display:block;font:20px Anton,sans-serif;color:var(--deep);letter-spacing:.02em}
+.reel figcaption span{font-size:14.5px;color:var(--soft)}
+.travel{padding-bottom:clamp(80px,9vw,120px)}
+
+/* contact */
+.hi{background:var(--lilac);overflow:hidden}
+.hi .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);align-items:center;gap:20px}
+.hi h2{font-size:clamp(70px,12vw,150px);margin-bottom:18px}
+.hi p{font-size:18px}
+.mail{margin-top:18px;color:var(--soft);font-size:15px;overflow-wrap:anywhere}
+.hi .sprig{max-width:340px;justify-self:end}
+footer{text-align:center;padding:26px 18px;font-size:13px;letter-spacing:.12em;color:var(--soft)}
+
+@media(max-width:820px){
+  .proj:nth-child(even) .cover{order:0}
+  .about .wrap,.proj,.hi .wrap{grid-template-columns:minmax(0,1fr)}
+  .about .sprig{display:none}
+  .sk{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hi .sprig{display:none}
+  .line::before{left:7px}
+  .item{grid-template-columns:16px minmax(0,1fr);column-gap:18px}
+  .item .dot{grid-column:1!important;grid-row:1 / span 2;margin-top:6px}
+  .item .when,.item:nth-child(odd) .when,.item:nth-child(even) .when{grid-column:2;grid-row:1;text-align:left;padding:0 0 8px}
+  .item .box,.item:nth-child(odd) .box,.item:nth-child(even) .box{grid-column:2;grid-row:2;text-align:left}
+  .item:nth-child(odd) .box p{margin-left:0}
+}
+@media(max-width:560px){
+  .sk{grid-template-columns:minmax(0,1fr)}
+  .meta{display:none}
+  .hero{min-height:560px}
+  .name{inset:16% 0 auto}
+  .tag{left:max(5vw,18px);text-align:center;bottom:18px}
+  .tag{display:none}
+  nav ul a{padding:8px 8px;font-size:12px;letter-spacing:.08em}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn:hover{transform:none}.bloom{animation:none!important}}
+.bloom{transform-origin:top center;animation:sway 6s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-1.5deg)}to{transform:rotate(1.5deg)}}
+</style>
 </head>
-
 <body>
-    <canvas id="particleCanvas"></canvas>
-    <!-- NavBar -->
-    <nav class="navbar">
-        <div class="nav-container">
-            <h1>Natasha Guallpa</h1>
-            <div class="nav-links">
-                <a href="about.html">About</a>
-                <a href="skills.html">Skills</a>
-                <a href="projects.html">Projects</a>
-                <a href="contact.html">Contact</a>
-            </div>
+
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="logo" href="#top">NG.</a>
+    <ul id="menu">
+      <li><a href="#about">ABOUT</a></li>
+      <li><a href="#work">WORK</a></li>
+      <li><a href="#skills">SKILLS</a></li>
+      <li><a href="#projects">PROJECTS</a></li>
+      <li><a href="#travel">TRAVEL</a></li>
+      <li><a href="#contact">CONTACT</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="meta"><span>SOFTWARE ENGINEER / NYU TANDON</span></div>
+  <svg class="vine l" viewBox="0 0 520 620" aria-hidden="true"><g data-vine></g></svg>
+  <svg class="vine r" viewBox="0 0 520 620" aria-hidden="true"><g data-vine></g></svg>
+  <h1 class="name"><span>NATASHA</span><span>GUALLPA</span></h1>
+  <div class="me">
+    <span class="init" aria-hidden="true">NG</span>
+    <img src="assets/me.jpg" alt="Natasha Guallpa by the East River in Brooklyn" onerror="this.remove()">
+  </div>
+  <div class="tag"><b>Software engineer &amp; web developer</b>Computer Science at NYU, class of 2027</div>
+</header>
+
+<main>
+  <section class="about" id="about">
+    <div class="ghost" aria-hidden="true">ABOUT</div>
+    <div class="wrap">
+      <svg class="sprig" viewBox="0 0 300 420" aria-hidden="true"><g data-sprig></g></svg>
+      <div>
+        <h2>Hi, I'm Natasha!</h2>
+        <p>I'm a software engineer and web developer finishing my B.S. in Computer Science at NYU's Tandon School of Engineering (May 2027), with minors in Applied Mathematics and Cybersecurity. I started at Middlesex County College in New Jersey, where I earned my associate degree in Computer Science.</p>
+        <p>I like working across the whole stack, from low-level C++ and MIPS assembly to Java systems, network protocols in Python, and full-stack web apps in React and Express. What I enjoy most is finding the root cause of a bug and leaving code cleaner than I found it.</p>
+        <p>When I'm not coding or studying, I'm usually reading a book that makes me think, out on a hike, hanging out with my family and my two dogs, or rewatching Brooklyn Nine-Nine for the hundredth time.</p>
+        <div class="facts">
+          <div><b>Looking for</b>Entry-level software engineering roles</div>
+          <div><b>Osito &amp; Chico</b>A Cavapoo and a Mini Goldendoodle</div>
+          <div><b>Languages I speak</b>English and Spanish</div>
+          <div><b>Places I've been</b>Ecuador, Honduras, El Salvador</div>
         </div>
-    </nav>
-    <!-- About Me Section-->
-    <section id="about">
-        <div class="about-content">
-            <div class="intro-section">
-                <h2>Natasha Guallpa</h2>
-                <h3>Web Developer</h3>
-                <p>
-                    <p>
-                        <p>
-                        Welcome to my portfolio! I'm excited to share a little about who I am,
-                        what I'm learning, and the projects I'm working on. My journey in computer
-                        science began at Middlesex College in New Jersey, where I earned my Associate
-                        degree in Computer Science before continuing my education at New York University.
-                        I am currently pursuing my Bachelor's degree in Computer Science with minors in
-                        Mathematics and Cybersecurity. I am especially interested in software engineering
-                        and development, where I can combine problem-solving, creativity, and technology
-                        to build meaningful solutions. As I continue growing in my career, I'm also
-                        excited to explore different areas of technology, develop new skills, and discover
-                        new interests along the way.
-</p>
-</p>
-                </p>
-
-                <div class="social-links">
-
-    <!-- GitHub -->
-    <a href="https://github.com/natashaguallpa"
-       class="contact-link"
-       target="_blank"
-       rel="noopener noreferrer">
-
-        <svg xmlns="http://www.w3.org/2000/svg"
-             width="24"
-             height="24"
-             viewBox="0 0 24 24"
-             fill="none"
-             stroke="currentColor"
-             stroke-width="2">
-
-            <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
-
-        </svg>
-
-        <span>GitHub</span>
-    </a>
-
-
-    <!-- Email -->
-    <a href="mailto:guallpanatasha823@gmail.com"
-       class="contact-link">
-
-        <svg xmlns="http://www.w3.org/2000/svg"
-             width="24"
-             height="24"
-             viewBox="0 0 24 24"
-             fill="none"
-             stroke="currentColor"
-             stroke-width="2">
-
-            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-
-            <polyline points="22,6 12,13 2,6"></polyline>
-
-        </svg>
-
-        <span>Email</span>
-    </a>
-
-
-    <!-- LinkedIn -->
-    <a href="YOUR_LINKEDIN_URL"
-       class="contact-link"
-       target="_blank"
-       rel="noopener noreferrer">
-
-        <svg xmlns="http://www.w3.org/2000/svg"
-             width="24"
-             height="24"
-             viewBox="0 0 24 24"
-             fill="none"
-             stroke="currentColor"
-             stroke-width="2">
-
-            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"></path>
-
-            <rect width="4"
-                  height="12"
-                  x="2"
-                  y="9"></rect>
-
-            <circle cx="4"
-                    cy="4"
-                    r="2"></circle>
-
-        </svg>
-
-        <span>LinkedIn</span>
-    </a>
-
-</div>
-</div>
-    <!-- closes intro-section -->
-
-        <img src="assets/profile-placeholder (1).jpg"
-             alt="Profile"
-             class="profile-img">
-
-    </div> <!-- closes about-content -->
-
-</section>
-
-    </section>
-        <!-- Experience Section -->
-<section id="experience">
-    <div class="experience-container">
-
-        <h2>Experience</h2>
-
-        <div class="experience-item">
-            <div class="experience-main">
-                <div>
-                    <h3>NYU Bobst Library</h3>
-                    <p class="experience-role">Desktop Support Assistant</p>
-                </div>
-
-                <span class="experience-date">2026 - Present</span>
-            </div>
-
-            <div class="experience-details">
-                <p>
-                    Troubleshoot hardware, software, Windows, and macOS issues,
-                    assist with computer setups and software installations, and
-                    support students and university departments with day-to-day
-                    IT requests.
-                </p>
-            </div>
-        </div>
-
-        <div class="experience-item">
-            <div class="experience-main">
-                <div>
-                    <h3>NYU VIP - AI in Education</h3>
-                    <p class="experience-role">Research & Development</p>
-                </div>
-
-                <span class="experience-date">2026 - Present</span>
-            </div>
-
-            <div class="experience-details">
-                <p>
-                    Contribute to research and development for an AI in Education
-                    project while reviewing and refactoring the existing codebase
-                    to remove unnecessary code and improve organization and
-                    maintainability, and avaiblity of the codebase for future development
-                    and collaboration.
-                </p>
-            </div>
-        </div>
-
+      </div>
     </div>
-</section>
+  </section>
 
-    <section id="skills">
-    <div class="skills-container">
-
-        <h2>Skills & Technologies</h2>
-
-        <div class="skills-grid">
-
-            <!-- Frontend -->
-            <div class="skill-category">
-                <h3>Frontend</h3>
-
-                <div class="skill-items">
-                    <span class="skill-tag">JavaScript</span>
-                    <span class="skill-tag">HTML5</span>
-                    <span class="skill-tag">CSS3</span>
-                    <span class="skill-tag">React</span>
-                    <span class="skill-tag">Next.js</span>
-                    <span class="skill-tag">Node.js</span>
-                </div>
-            </div>
-
-            <!-- Backend -->
-            <div class="skill-category">
-                <h3>Backend</h3>
-
-                <div class="skill-items">
-                    <span class="skill-tag">Java</span>
-                    <span class="skill-tag">JavaScript</span>
-                    <span class="skill-tag">Python</span>
-                    <span class="skill-tag">C++</span>
-                    <span class="skill-tag">SQL</span>
-                    <span class="skill-tag">FastAPI</span>
-                </div>
-            </div>
-
-            <!-- Tools -->
-            <div class="skill-category">
-                <h3>Tools & Practices</h3>
-
-                <div class="skill-items">
-                    <span class="skill-tag">Git</span>
-                    <span class="skill-tag">GitHub</span>
-                    <span class="skill-tag">VS Code</span>
-                    <span class="skill-tag">Postman</span>
-                    <span class="skill-tag">Jira</span>
-                    <span class="skill-tag">Linux</span>
-                </div>
-            </div>
-
-        </div>
+  <section id="work">
+    <div class="ghost right" aria-hidden="true">WORK</div>
+    <div class="wrap">
+      <h2>Experience</h2>
+      <div class="line" id="jobs"></div>
     </div>
-</section>
-    <!-- Projects Section -->
-    <section id="projects">
-        <h2>My Projects</h2>
-        <div class="projects-container">
-            <div class="project-card">
-                <div class="project-image">
-                    <img src="TBD.png" alt="My Portfolio">
-                </div>
-                <div class="project-content">
-                    <h3>My Portfolio</h3>
-                    <p>A responsive personal portfolio website
-                        developed during an 8-week workshop, featuring an about
+  </section>
 
-                        section, skills showcase, project gallery,
+  <section class="skills" id="skills">
+    <div class="ghost" aria-hidden="true">SKILLS</div>
+    <div class="wrap">
+      <h2>What I work with</h2>
+      <div class="sk" id="sk"></div>
+    </div>
+  </section>
 
-                        and contact form. The site implements modern design
+  <section id="projects">
+    <div class="ghost right" aria-hidden="true">BUILT</div>
+    <div class="wrap">
+      <h2>Things I've built</h2>
+      <div class="plist" id="plist"></div>
+      <div class="soon"><p>See all my code at <a href="https://github.com/natashaguallpa">github.com/natashaguallpa</a>.</p></div>
+    </div>
+  </section>
 
-                        principles with smooth scrolling navigation
-
-                        and interactive elements.</p>
-
-                    <div class="tech-stack">
-                        <span>HTML</span>
-                        <span>JavaScript</span>
-                        <span>CSS</span>
-                    </div>
-                    <div class="project-links">
-                        <a href="https://github.com/natashaguallpa" class="project-link" target="_blank">
-
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
-                                fill="none" stroke="currentColor" stroke-width="2">
-
-                                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2
-
-0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-
-                                <polyline points="15 3 21 3 21
-
-9"></polyline>
-
-                                <line x1="10" y1="14" x2="21" y2="3"></line>
-
-                            </svg>
-                        </a>
-                        </a>
-                    </div>
-                </div>
-            </div>
+  <section class="travel" id="travel">
+    <div class="ghost" aria-hidden="true">ECUADOR</div>
+    <div class="wrap">
+      <div class="thead">
+        <h2>Postcards from Ecuador</h2>
+        <div class="arrows">
+          <button class="btn" type="button" id="prev" aria-label="Previous photo">&#8592;</button>
+          <button class="btn" type="button" id="next" aria-label="Next photo">&#8594;</button>
         </div>
-    </section>
-    <script src="app.js"></script>
-    <script src="particles.js"></script>
+      </div>
+      <p>Some of my favorite moments and places from traveling in Ecuador.</p>
+    </div>
+    <div class="reel" id="reel" tabindex="0" aria-label="Ecuador photos"></div>
+  </section>
+
+  <section class="hi" id="contact">
+    <div class="wrap">
+      <div>
+        <h2>Say hi</h2>
+        <p>I'm looking for entry-level software engineering roles starting after I graduate in May 2027, and I'm open to internships too. If you have something in mind, or just want to talk code, my inbox is open.</p>
+        <div class="btns">
+          <a class="btn fill" href="mailto:natasha.guallpa@nyu.edu">Email me</a>
+          <button class="btn" type="button" id="copy">Copy email</button>
+          <a class="btn" href="https://www.linkedin.com/in/natasha-guallpa-0a57372b2/">LinkedIn</a>
+          <a class="btn" href="https://github.com/natashaguallpa">GitHub</a>
+        </div>
+        <div class="mail">natasha.guallpa@nyu.edu</div>
+      </div>
+      <svg class="sprig" viewBox="0 0 300 420" aria-hidden="true"><g data-sprig></g></svg>
+    </div>
+  </section>
+</main>
+
+<footer>© 2026 NATASHA GUALLPA</footer>
+
+<script>
+{
+  // ---- wisteria drawing ----
+  const shades = ["#b892e0","#c9a8ec","#a77fd6","#d9c2f3","#9a6dcc","#e6d6f8"];
+  let seed = 7;
+  const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+
+  // one hanging cluster of small petals, wide at the top and narrow at the tip
+  function cluster(x, y, len, w) {
+    let out = `<path d="M${x} ${y} q${(rnd()-.5)*8} ${len/2} ${(rnd()-.5)*6} ${len}" stroke="#8d7a6b" stroke-width="1" fill="none" opacity=".6"/>`;
+    const n = Math.round(len / 4.2);
+    for (let i = 0; i < n; i++) {
+      const t = i / n, spread = w * (1 - t * .85);
+      const px = x + (rnd() - .5) * spread * 2, py = y + t * len + rnd() * 3;
+      const r = 3.6 * (1 - t * .5) + rnd() * 1.6;
+      out += `<ellipse cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" rx="${r.toFixed(1)}" ry="${(r*.8).toFixed(1)}" fill="${shades[Math.floor(rnd()*shades.length)]}" opacity="${(.7 + rnd()*.3).toFixed(2)}"/>`;
+    }
+    return out;
+  }
+  function leaf(x, y, a) {
+    return `<ellipse cx="${x}" cy="${y}" rx="10" ry="3.6" fill="#a9c49a" opacity=".75" transform="rotate(${a} ${x} ${y})"/>`;
+  }
+
+  // hero vines: a branch across the top with clusters hanging down
+  seed = 11;
+  let vine = `<path d="M-10 30 C 120 10, 220 70, 330 40 S 480 60, 540 20" stroke="#8d7a6b" stroke-width="3" fill="none" opacity=".55"/>
+              <path d="M60 25 C 90 90, 70 130, 110 170" stroke="#8d7a6b" stroke-width="1.8" fill="none" opacity=".45"/>`;
+  const spots = [[30,32,170,22],[95,28,250,26],[160,36,190,22],[225,52,300,28],[300,44,210,22],[370,40,260,24],[440,46,170,20],[110,170,150,18]];
+  for (const [x,y,len,w] of spots) vine += `<g class="bloom" style="animation-delay:${(x%5)*-.8}s">${cluster(x,y,len,w)}</g>`;
+  for (let i = 0; i < 12; i++) vine += leaf(20 + i*42, 30 + Math.sin(i)*14, -30 + rnd()*60);
+  document.querySelectorAll("[data-vine]").forEach(g => g.innerHTML = vine);
+
+  // side sprig: one curving stem with a few clusters
+  seed = 23;
+  let sprig = `<path d="M150 0 C 140 80, 190 120, 160 200" stroke="#8d7a6b" stroke-width="2.4" fill="none" opacity=".55"/>`;
+  for (const [x,y,len,w] of [[150,10,220,26],[100,40,180,22],[205,60,190,22],[160,150,170,20]]) sprig += cluster(x,y,len,w);
+  for (let i = 0; i < 6; i++) sprig += leaf(110 + i*18, 20 + i*24, -40 + rnd()*80);
+  document.querySelectorAll("[data-sprig]").forEach(g => g.innerHTML = sprig);
+
+  // project cover: a big soft bloom
+  seed = 5;
+  let bloom = "";
+  for (const [x,y,len,w] of [[250,-10,240,46],[320,-10,200,40],[180,-10,180,36],[380,-10,230,40]]) bloom += cluster(x,y,len,w);
+  document.querySelectorAll("[data-bloom]").forEach(g => g.innerHTML = bloom);
+
+  // ---- travel photos ----
+  const trips = [
+    ["atacames","Atacames, Esmeraldas","A beach day by the Atacames sign."],
+    ["banos","Baños","Climbing a mountain above the valley."],
+    ["quilotoa","Quilotoa Lake","Taking in the view, then hiking down into the volcano crater to the lake."],
+    ["corn","Cotopaxi Province","Corn with cheese and mayo. A must."],
+    ["mompiche-resort","Mompiche","Staying at the Royal Decameron."],
+    ["mompiche-view","Mompiche","The view from the hotel."],
+    ["mompiche-beach","Mompiche","At the beach near the hotel."],
+    ["palms","Mompiche","Palm trees all the way down to the ocean."]
+  ];
+  const reel = document.getElementById("reel");
+  reel.innerHTML = trips.map(([f, place, note]) =>
+    `<figure><img src="assets/${f}.jpg" alt="${place}, Ecuador: ${note}" loading="lazy"><figcaption><b>${place}</b><span>${note}</span></figcaption></figure>`).join("");
+  const step = dir => { const f = reel.querySelector("figure"); reel.scrollBy({ left: dir * (f.offsetWidth + 18), behavior: "smooth" }); };
+  document.getElementById("prev").addEventListener("click", () => step(-1));
+  document.getElementById("next").addEventListener("click", () => step(1));
+  reel.addEventListener("keydown", e => { if (e.key === "ArrowRight") step(1); if (e.key === "ArrowLeft") step(-1); });
+
+  // ---- experience ----
+  const jobs = [
+    ["JUL 2026 – PRESENT","Desktop Support Assistant","NYU Library IT, Endpoint Computing Services",
+      ["Troubleshoot and resolve 20+ hardware, network and OS incidents a week, documenting root causes in ServiceNow and escalating 15+ complex cases.",
+       "Maintain a PostgreSQL-backed inventory of 30+ computers, reconciling records and fixing data discrepancies."]],
+    ["JAN 2026 – MAY 2026","Undergraduate Researcher","NYU Vertically Integrated Projects: AI in Education",
+      ["Refactored 2 core Python modules of an AI education platform using object-oriented design and team coding standards, resolving 50% of reported defects.",
+       "Debugged open defects and traced root causes while integrating REST API components with the research team."]],
+    ["JAN 2026 – PRESENT","Secretary","SHPE (Society of Hispanic Professional Engineers) &amp; NYU Robotics",
+      ["Co-organize 4+ technical, career and community events every month across 2 student organizations."]]
+  ];
+  document.getElementById("jobs").innerHTML = jobs.map(([when, role, org, pts]) => `
+    <div class="item">
+      <div class="box"><h3>${role}</h3><div class="org">${org}</div><ul>${pts.map(t => `<li>${t}</li>`).join("")}</ul></div>
+      <span class="dot"></span>
+      <div class="when">${when}</div>
+    </div>`).join("");
+  // even items put the date on the left
+  document.querySelectorAll("#jobs .item:nth-child(even)").forEach(el => el.prepend(el.querySelector(".when")));
+
+  // ---- projects ----
+  const GH = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.250-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.460.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.060.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>`;
+  const projects = [
+    ["MoodMix","Mood-based music recommender","AUG 2026","JavaScript / React / Next.js / Express / Spotify API",
+      ["Full-stack React and Express app that maps how you're feeling to tracks through the Spotify REST API.",
+       "Secured login with a server-side Spotify OAuth token exchange, keeping API credentials out of the browser.",
+       "Designed a 4-screen React UI with global state across check-in, recommendations, themes and uploads."],
+      "https://github.com/natashaguallpa/moodmix"],
+    ["WordGuesser","Web-based word game","OCT 2026","Ruby / Sinatra / Heroku / Git",
+      ["Shipped a playable word game to Heroku, wiring Ruby game logic to Sinatra routes for guesses, matches and win/loss."],
+      ""],
+    ["SMTP Client","Network protocol analysis","SEPT 2025","Python / TCP/IP / Wireshark",
+      ["Implemented an SMTP client in Python with socket programming to manage TCP connections and deliver email.",
+       "Debugged protocol behavior by analyzing TCP handshakes, sequence numbers, ACKs and UDP headers in Wireshark."],
+      ""],
+    ["Banking System","Object-oriented Java app","MIDDLESEX COUNTY COLLEGE","Java / OOP / File I/O / Git",
+      ["Designed a multi-class banking app using an abstract class, an interface and inheritance.",
+       "Implemented deposits, withdrawals and transfers with custom exceptions to reject invalid transactions.",
+       "Persisted account data to disk with Java object serialization and binary I/O streams."],
+      "https://github.com/natashaguallpa/Obj-Oriented-Prog"],
+    ["Data Structures &amp; Architecture","Java, C++ and MIPS assembly","MIDDLESEX COUNTY COLLEGE","Java / C++ / MIPS Assembly / Linux / Multithreading",
+      ["Extended linked and array-based queues with swap and bulk-remove operations, plus test drivers for empty, boundary and exception cases.",
+       "Built multithreading demos comparing unsynchronized and synchronized counters to expose race conditions.",
+       "Wrote C++ with pointers and structs to model memory and cache, compiled on Linux and analyzed object dumps and MIPS assembly."],
+      "https://github.com/natashaguallpa/Data-structure"],
+    ["This portfolio","Personal website","2025 – 2026","HTML / CSS / JavaScript / GitHub Pages",
+      ["The site you're looking at: a responsive single page that works just as well on a phone, deployed with GitHub Pages."],
+      "https://github.com/natashaguallpa/MyPortfolio"]
+  ];
+  document.getElementById("plist").innerHTML = projects.map(([name, sub, when, stack, pts, url], i) => `
+    <article class="proj">
+      <div class="cover c${i % 3 + 1}" aria-hidden="true">
+        <svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice"><g data-bloom></g></svg>
+        <span class="num">${String(i + 1).padStart(2, "0")}</span>
+      </div>
+      <div>
+        <div class="when">${when}</div>
+        <h3>${name}</h3>
+        <p class="org" style="color:var(--violet);font-weight:600;margin-bottom:12px">${sub}</p>
+        <ul class="pts">${pts.map(t => `<li>${t}</li>`).join("")}</ul>
+        <div class="stack">${stack.toUpperCase()}</div>
+        ${url ? `<div class="btns"><a class="btn fill" href="${url}">${GH} Code</a></div>` : ""}
+      </div>
+    </article>`).join("");
+  document.querySelectorAll("[data-bloom]").forEach(g => g.innerHTML = bloom);
+
+  // ---- skills ----
+  const skills = [
+    ["Languages", ["Java","Python","C++","C","JavaScript","TypeScript","SQL","Ruby","Bash","MIPS Assembly"]],
+    ["Frameworks", ["React","Next.js","Node.js","Express","FastAPI","Ruby on Rails","Sinatra","REST APIs","OAuth"]],
+    ["Tools", ["Linux","Git","GitHub","Docker","PostgreSQL","Virtual Machines","Wireshark","Heroku","ServiceNow","Claude Code"]],
+    ["Concepts", ["Object-oriented programming","Data structures &amp; algorithms","Computer architecture","Multithreading","TCP/IP networking","Debugging &amp; root-cause analysis"]]
+  ];
+  document.getElementById("sk").innerHTML = skills.map(([t, l]) =>
+    `<div><h3>${t}</h3><ul class="chips">${l.map(s => `<li>${s}</li>`).join("")}</ul></div>`).join("");
+
+  // ---- highlight the nav link for the section on screen ----
+  const links = [...document.querySelectorAll("#menu a")];
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) links.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id));
+  }), { rootMargin: "-45% 0px -50% 0px" });
+  document.querySelectorAll("main section[id]").forEach(s => io.observe(s));
+
+  // ---- copy email ----
+  const btn = document.getElementById("copy");
+  btn.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText("natasha.guallpa@nyu.edu"); btn.textContent = "Copied!"; }
+    catch (e) { btn.textContent = "Copy the address below"; }
+    setTimeout(() => btn.textContent = "Copy email", 2200);
+  });
+}
+</script>
 </body>
-
 </html>
